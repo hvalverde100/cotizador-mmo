@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="detail-head">
+        <div>
+            <h2>Cotización #{{ cotizacion.id }}</h2>
+            <p><strong>Centro:</strong> {{ cotizacion.centro }}</p>
+            <p><strong>Fecha:</strong> {{ cotizacion.fecha }}</p>
+            <p><strong>Estado:</strong> <span class="badge">{{ cotizacion.estado }}</span></p>
+        </div>
+        <div>
+            <a class="btn-secondary" href="/cotizacion/{{ cotizacion.id }}/pdf">Descargar PDF</a>
+            {% if session.rol == 'admin' %}
+            <a class="btn-secondary" href="/admin">Volver al panel</a>
+            {% else %}
+            <a class="btn-secondary" href="/mis-cotizaciones">Mis cotizaciones</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if session.rol == 'admin' %}
+    <form method="post" action="/cotizacion/{{ cotizacion.id }}/estado" class="inline-form">
+        <select name="estado">
+            {% for e in estados %}
+            <option value="{{ e }}" {% if e == cotizacion.estado %}selected{% endif %}>{{ e }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Actualizar estado</button>
+    </form>
+    {% endif %}
+
+    <p><strong>Observaciones:</strong> {{ cotizacion.observaciones or "Sin observaciones" }}</p>
+
+    <table>
+        <tr>
+            <th>Producto</th>
+            <th>Unidad</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+        </tr>
+        {% for d in detalles %}
+        <tr>
+            <td>{{ d.producto }}</td>
+            <td>{{ d.unidad }}</td>
+            <td>{{ d.cantidad }}</td>
+            <td>₡{{ "{:,.2f}".format(d.precio) }}</td>
+            <td>₡{{ "{:,.2f}".format(d.subtotal) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="total-box">Total: ₡{{ "{:,.2f}".format(cotizacion.total) }}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,395 @@
+:root {
+    --green-dark: #174f2b;
+    --green: #1f8f4d;
+    --green-soft: #eaf4ea;
+    --orange: #f28c28;
+    --bg: #f4f7f2;
+    --text: #17211a;
+    --muted: #647067;
+    --border: #dfe8df;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.login-bg {
+    background: linear-gradient(135deg, #174f2b, #f4f7f2);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 390px;
+    background: white;
+    padding: 34px;
+    border-radius: 24px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.18);
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+}
+
+.login-box h2 {
+    margin: 0 0 6px;
+}
+
+.login-box p, .note {
+    color: var(--muted);
+}
+
+header {
+    background: var(--green-dark);
+    color: white;
+    padding: 22px 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin: 4px 0 0;
+    opacity: .9;
+}
+
+nav a {
+    color: white;
+    font-weight: 700;
+    margin-left: 16px;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1220px;
+    margin: auto;
+    padding: 30px;
+}
+
+.card, .hero-card {
+    background: white;
+    padding: 26px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+.hero-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 6px solid var(--green);
+}
+
+.hero-card h2 {
+    margin: 0 0 5px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.metric {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.metric strong {
+    font-size: 26px;
+    color: var(--green-dark);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    height: 95px;
+    margin-top: 15px;
+}
+
+button, .btn-secondary {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-top: 0;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 700;
+}
+
+button:hover, .btn-secondary:hover {
+    filter: brightness(.95);
+}
+
+.btn-secondary {
+    background: #657266;
+}
+
+.full {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 160px 130px;
+    gap: 12px;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    align-items: center;
+}
+
+.inline-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 16px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+th {
+    background: var(--green-soft);
+    color: #0f2918;
+}
+
+th, td {
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+td input {
+    padding: 8px;
+}
+
+.alert {
+    background: #fff4d8;
+    border: 1px solid #ffe0a3;
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.badge {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.link {
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+.danger {
+    color: #b3261e;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.total-box {
+    margin: 20px 0;
+    background: var(--green-soft);
+    padding: 18px;
+    border-radius: 14px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green-dark);
+    text-align: right;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip-form button {
+    background: #eef6ee;
+    color: var(--green-dark);
+    border: 1px solid var(--border);
+}
+
+.detail-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    header {
+        display: block;
+        padding: 20px;
+    }
+    nav {
+        margin-top: 15px;
+    }
+    nav a {
+        margin-left: 0;
+        margin-right: 12px;
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+    main {
+        padding: 18px;
+    }
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    .form-row, .grid-form {
+        grid-template-columns: 1fr;
+    }
+    .hero-card, .detail-head {
+        display: block;
+    }
+}
+
+.brand-header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.logo {
+    width:78px;
+    height:auto;
+    background:white;
+    padding:4px;
+    border-radius:14px;
+}
+
+.login-logo {
+    width:170px;
+    height:auto;
+}
+
+footer {
+    text-align:center;
+    color:#5d665f;
+    font-size:13px;
+    padding:26px;
+}
+
+
+/* Ajuste V6: logo real redondo Mercado Mayoreo Online */
+.brand-header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.logo {
+    width:82px;
+    height:82px;
+    object-fit:contain;
+    background:white;
+    padding:3px;
+    border-radius:50%;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+
+.login-logo {
+    width:190px;
+    height:190px;
+    object-fit:contain;
+    background:white;
+    padding:5px;
+    border-radius:50%;
+    box-shadow:0 4px 18px rgba(0,0,0,.10);
+}
+
+header {
+    min-height:100px;
+}
+
+@media (max-width: 900px) {
+    .logo {
+        width:68px;
+        height:68px;
+    }
+    .login-logo {
+        width:155px;
+        height:155px;
+    }
+}
+
+
+.warning-card {
+    border-left: 6px solid #f28c28;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.danger-button {
+    background: #b3261e !important;
+}
+
+@media (max-width: 900px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+}

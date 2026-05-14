@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Agregar centro</h2>
+    <form method="post" action="/centro/nuevo" class="grid-form">
+        <input type="text" name="nombre" placeholder="Nombre del centro" required>
+        <input type="text" name="contacto" placeholder="Contacto">
+        <input type="text" name="telefono" placeholder="Teléfono">
+        <input type="email" name="email" placeholder="Correo">
+        <button type="submit">Guardar</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Centros registrados</h2>
+    <p class="note">Recomendado: desactivar centros que ya no use en vez de borrarlos, así conserva el historial de cotizaciones.</p>
+
+    <table>
+        <tr>
+            <th>Centro</th>
+            <th>Contacto</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Activo</th>
+            <th>Guardar</th>
+        </tr>
+        {% for c in centros %}
+        <tr>
+            <form method="post" action="/centro/{{ c.id }}/editar">
+            <td><input type="text" name="nombre" value="{{ c.nombre }}" required></td>
+            <td><input type="text" name="contacto" value="{{ c.contacto or '' }}"></td>
+            <td><input type="text" name="telefono" value="{{ c.telefono or '' }}"></td>
+            <td><input type="email" name="email" value="{{ c.email or '' }}"></td>
+            <td><input type="checkbox" name="activo" {% if c.activo %}checked{% endif %}></td>
+            <td><button type="submit">Guardar</button></td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

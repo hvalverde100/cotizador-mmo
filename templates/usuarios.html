@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Crear usuario</h2>
+    <form method="post" action="/usuario/nuevo" class="grid-form">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <input type="text" name="usuario" placeholder="Usuario" required>
+        <input type="text" name="clave" placeholder="Clave" required>
+        <select name="rol">
+            <option value="cliente">Cliente</option>
+            <option value="admin">Administrador</option>
+        </select>
+        <select name="centro_id">
+            <option value="">Sin centro / Admin</option>
+            {% for c in centros %}
+            <option value="{{ c.id }}">{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Crear</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Usuarios registrados</h2>
+    <p class="note">Puede editar usuarios, cambiar clave, asignar centro o desactivarlos. El usuario admin principal no se puede desactivar.</p>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Usuario</th>
+            <th>Clave</th>
+            <th>Rol</th>
+            <th>Centro</th>
+            <th>Activo</th>
+            <th>Guardar</th>
+        </tr>
+        {% for u in usuarios %}
+        <tr>
+            <form method="post" action="/usuario/{{ u.id }}/editar">
+            <td><input type="text" name="nombre" value="{{ u.nombre }}" required></td>
+            <td><input type="text" name="usuario" value="{{ u.usuario }}" required></td>
+            <td><input type="text" name="clave" value="{{ u.clave }}" required></td>
+            <td>
+                <select name="rol">
+                    <option value="cliente" {% if u.rol == 'cliente' %}selected{% endif %}>Cliente</option>
+                    <option value="admin" {% if u.rol == 'admin' %}selected{% endif %}>Administrador</option>
+                </select>
+            </td>
+            <td>
+                <select name="centro_id">
+                    <option value="">Sin centro / Admin</option>
+                    {% for c in centros %}
+                    <option value="{{ c.id }}" {% if u.centro_id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+            <td><input type="checkbox" name="activo" {% if u.activo %}checked{% endif %}></td>
+            <td><button type="submit">Guardar</button></td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

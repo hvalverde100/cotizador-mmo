@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Agregar producto</h2>
+    <form method="post" action="/producto/nuevo" class="grid-form">
+        <input type="text" name="codigo" placeholder="Código">
+        <input type="text" name="nombre" placeholder="Producto" required>
+        <select name="unidad">
+            <option>Kilo</option>
+            <option>Unidad</option>
+            <option>Rollo</option>
+            <option>Caja</option>
+            <option>Mano</option>
+        </select>
+        <input type="number" name="precio" step="0.01" placeholder="Precio" required>
+        <input type="text" name="categoria" placeholder="Categoría">
+        <button type="submit">Guardar</button>
+    </form>
+</section>
+
+
+<section class="card warning-card">
+    <h2>Limpieza de productos</h2>
+    <p class="note">
+        Use estas opciones si importó productos repetidos. La regla de duplicado es:
+        <strong>mismo nombre + misma unidad</strong>.
+    </p>
+
+    <div class="action-grid">
+        <form method="post" action="/productos/limpiar-duplicados">
+            <input type="hidden" name="accion" value="desactivar">
+            <button type="submit">Desactivar duplicados</button>
+            <p class="note">Recomendado. No borra historial.</p>
+        </form>
+
+        <form method="post" action="/productos/limpiar-duplicados">
+            <input type="hidden" name="accion" value="eliminar">
+            <button type="submit" class="danger-button">Eliminar duplicados</button>
+            <p class="note">Borra productos repetidos definitivamente.</p>
+        </form>
+
+        <form method="post" action="/productos/desactivar-todos">
+            <input type="text" name="confirmar" placeholder="Escriba DESACTIVAR">
+            <button type="submit" class="danger-button">Desactivar todos</button>
+        </form>
+
+        <form method="post" action="/productos/eliminar-todos">
+            <input type="text" name="confirmar" placeholder="Escriba ELIMINAR">
+            <button type="submit" class="danger-button">Eliminar todos</button>
+        </form>
+    </div>
+</section>
+
+
+<section class="card">
+    <h2>Importar / Exportar</h2>
+    <form method="post" action="/productos/importar" enctype="multipart/form-data" class="inline-form">
+        <input type="file" name="archivo" accept=".csv" required>
+        <button type="submit">Importar CSV</button>
+        <a class="btn-secondary" href="/productos/exportar">Exportar CSV</a>
+    </form>
+    <p class="note">Columnas CSV: codigo, nombre, unidad, precio, categoria. La importación ahora ignora duplicados por nombre + unidad</p>
+</section>
+
+<section class="card">
+    <h2>Lista de productos</h2>
+    <input type="text" id="tableSearch" placeholder="Buscar en productos...">
+    <table id="dataTable">
+        <tr>
+            <th>Código</th>
+            <th>Producto</th>
+            <th>Unidad</th>
+            <th>Precio</th>
+            <th>Categoría</th>
+            <th>Activo</th>
+            <th>Guardar</th>
+        </tr>
+        {% for p in productos %}
+        <tr>
+            <form method="post" action="/producto/{{ p.id }}/editar">
+            <td><input name="codigo" value="{{ p.codigo or '' }}"></td>
+            <td><input name="nombre" value="{{ p.nombre }}"></td>
+            <td><input name="unidad" value="{{ p.unidad }}"></td>
+            <td><input type="number" step="0.01" name="precio" value="{{ p.precio }}"></td>
+            <td><input name="categoria" value="{{ p.categoria or '' }}"></td>
+            <td><input type="checkbox" name="activo" {% if p.activo %}checked{% endif %}></td>
+            <td><button type="submit">OK</button></td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

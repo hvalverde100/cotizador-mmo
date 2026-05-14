@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-card">
+    <div>
+        <h2>Hola, {{ session.nombre }}</h2>
+        <p>{{ session.centro }} — genere su solicitud de cotización institucional.</p>
+    </div>
+    {% if ultima %}
+    <a class="btn-secondary" href="/repetir/{{ ultima.id }}">Repetir última cotización</a>
+    {% endif %}
+</section>
+
+{% if frecuentes %}
+<section class="card">
+    <h2>Productos frecuentes</h2>
+    <div class="chips">
+        {% for f in frecuentes %}
+        <form method="post" action="/agregar" class="chip-form">
+            <input type="hidden" name="producto_id" value="{{ f.producto_id }}">
+            <input type="hidden" name="cantidad" value="1">
+            <button type="submit">{{ f.producto }} / {{ f.unidad }}</button>
+        </form>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="card">
+    <h2>Agregar producto</h2>
+    <input type="text" id="productSearch" placeholder="Buscar producto, ejemplo: zanahoria, papa, tomate...">
+
+    <form method="post" action="/agregar" class="form-row">
+        <select name="producto_id" id="productSelect" required>
+            {% for p in productos %}
+            <option value="{{ p.id }}" data-name="{{ p.nombre|lower }} {{ p.codigo|lower }} {{ p.categoria|lower }}">
+                {{ p.nombre }} - {{ p.unidad }} - ₡{{ "{:,.2f}".format(p.precio) }}
+            </option>
+            {% endfor %}
+        </select>
+        <input type="number" name="cantidad" min="0.01" step="0.01" placeholder="Cantidad" required>
+        <button type="submit">Agregar</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Cotización actual</h2>
+
+    {% if carrito %}
+    <table>
+        <tr>
+            <th>Producto</th>
+            <th>Unidad</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+        {% set total = namespace(value=0) %}
+        {% for item in carrito %}
+        {% set total.value = total.value + item.subtotal %}
+        <tr>
+            <td>{{ item.producto }}</td>
+            <td>{{ item.unidad }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>₡{{ "{:,.2f}".format(item.precio) }}</td>
+            <td>₡{{ "{:,.2f}".format(item.subtotal) }}</td>
+            <td><a class="danger" href="/quitar/{{ loop.index0 }}">Quitar</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="total-box">Total estimado: ₡{{ "{:,.2f}".format(total.value) }}</div>
+
+    <form method="post" action="/enviar">
+        <textarea name="observaciones" placeholder="Observaciones: fecha requerida, detalles de entrega, sustituciones permitidas, etc."></textarea>
+        <button type="submit">Enviar solicitud de cotización</button>
+        <a class="btn-secondary" href="/limpiar">Limpiar</a>
+    </form>
+    {% else %}
+    <p>No hay productos agregados todavía.</p>
+    {% endif %}
+</section>
+{% endblock %}

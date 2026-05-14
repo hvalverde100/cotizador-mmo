@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard">
+    <div class="metric">
+        <span>Pendientes</span>
+        <strong>{{ total_pendientes }}</strong>
+    </div>
+    <div class="metric">
+        <span>Cotizado hoy</span>
+        <strong>₡{{ "{:,.2f}".format(total_hoy) }}</strong>
+    </div>
+    <div class="metric">
+        <span>Cotizado este mes</span>
+        <strong>₡{{ "{:,.2f}".format(total_mes) }}</strong>
+    </div>
+    <div class="metric">
+        <span>Productos activos</span>
+        <strong>{{ productos_count }}</strong>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Cotizaciones recibidas</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Centro</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Ver</th>
+            <th>PDF</th>
+        </tr>
+        {% for c in cotizaciones %}
+        <tr>
+            <td>#{{ c.id }}</td>
+            <td>{{ c.centro }}</td>
+            <td>{{ c.fecha }}</td>
+            <td>₡{{ "{:,.2f}".format(c.total) }}</td>
+            <td><span class="badge">{{ c.estado }}</span></td>
+            <td><a class="link" href="/cotizacion/{{ c.id }}">Abrir</a></td>
+            <td><a class="link" href="/cotizacion/{{ c.id }}/pdf">PDF</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}
